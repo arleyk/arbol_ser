@@ -1,0 +1,356 @@
+:root {
+    --trunk: #7a4b2a;
+    --leaf: #2fa24a;
+    --fruit: #e94b3c;
+    --root-line: #5a3b23;
+    --trunk-light: #9d6b47;
+    --leaf-light: #6fe081;
+    --fruit-light: #ff7b5b;
+    --shadow-color: rgba(30, 60, 30, 0.25);
+}
+
+* {
+    transition: all 0.3s ease;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+    background: linear-gradient(to bottom, #cfe9ff 0%, #f7fdfd 40%, #fff7e6 100%);
+    background-attachment: fixed;
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* Animación de fondo sutil */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(200, 230, 255, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: skyFloat 20s ease-in-out infinite;
+}
+
+@keyframes skyFloat {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.stage {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.tree {
+    position: relative;
+    width: 420px;
+    min-height: 520px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 20px;
+    animation: treeGrow 2s ease-out;
+}
+
+@keyframes treeGrow {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hojas (fortalezas) */
+.canopy {
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 300px;
+    pointer-events: none;
+}
+
+.leaf {
+    position: absolute;
+    width: 84px;
+    height: 60px;
+    background: radial-gradient(circle at 30% 30%, var(--leaf-light), var(--leaf));
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 
+        0 6px 12px rgba(30, 60, 30, 0.18),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px;
+    text-align: center;
+    pointer-events: auto;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 6;
+}
+
+/* Animación individual de las hojas */
+.leaf {
+    animation: leafShimmer 3s ease-in-out infinite;
+}
+
+.leaf.l1 { animation-delay: 0s; }
+.leaf.l2 { animation-delay: 0.4s; }
+.leaf.l3 { animation-delay: 0.8s; }
+.leaf.l4 { animation-delay: 1.2s; }
+.leaf.l5 { animation-delay: 1.6s; }
+.leaf.l6 { animation-delay: 2s; }
+.leaf.l7 { animation-delay: 2.4s; }
+
+@keyframes leafShimmer {
+    0%, 100% { 
+        box-shadow: 
+            0 6px 12px rgba(30, 60, 30, 0.18),
+            inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    }
+    50% { 
+        box-shadow: 
+            0 8px 16px rgba(47, 162, 74, 0.35),
+            inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* Posiciones de las hojas */
+.leaf.l1 { left: 40px; top: 0px; transform: rotate(-10deg); }
+.leaf.l2 { left: 105px; top: -20px; transform: rotate(12deg); }
+.leaf.l3 { left: 170px; top: -35px; transform: rotate(-8deg); }
+.leaf.l4 { left: 235px; top: -30px; transform: rotate(8deg); }
+.leaf.l5 { left: 300px; top: 0px; transform: rotate(-6deg); }
+.leaf.l6 { left: 125px; top: 40px; transform: rotate(-18deg); }
+.leaf.l7 { left: 245px; top: 45px; transform: rotate(18deg); }
+
+/* Efecto hover en hojas */
+.leaf:hover {
+    transform: scale(1.08) translateY(-8px) !important;
+    z-index: 10;
+    box-shadow: 
+        0 12px 24px rgba(47, 162, 74, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Frutos (logros) */
+.fruit {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--fruit-light), var(--fruit));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.25),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fruitPulse 2s ease-in-out infinite;
+    z-index: 6;
+}
+
+.fruit.f1 { animation-delay: 0s; }
+.fruit.f2 { animation-delay: 0.7s; }
+.fruit.f3 { animation-delay: 1.4s; }
+
+@keyframes fruitPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Posiciones de frutos */
+.fruit.f1 { left: 100px; top: 10px; }
+.fruit.f2 { left: 210px; top: -10px; }
+.fruit.f3 { left: 300px; top: 40px; }
+
+/* Efecto hover en frutos */
+.fruit:hover {
+    transform: scale(1.15) translateY(-6px) !important;
+    z-index: 10;
+    box-shadow: 
+        0 8px 16px rgba(233, 75, 60, 0.5),
+        inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Tronco (cualidades) */
+.trunk {
+    width: 80px;
+    height: 220px;
+    background: linear-gradient(135deg, var(--trunk-light), var(--trunk), #5d371f);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 
+        inset 0 -12px 30px rgba(0, 0, 0, 0.18),
+        0 10px 20px rgba(0, 0, 0, 0.15),
+        inset 0 3px 0 rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    z-index: 5;
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 2px solid rgba(122, 75, 42, 0.5);
+}
+
+/* Textura del tronco */
+.trunk::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(0, 0, 0, 0.05) 1px,
+            transparent 2px,
+            transparent 10px
+        );
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+.trunk .qualities {
+    font-size: 12px;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+}
+
+/* Raíces (valores) */
+.roots {
+    position: absolute;
+    top: 300px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 140px;
+    pointer-events: none;
+}
+
+.root-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 20px;
+    width: 280px;
+    height: 5px;
+    background: linear-gradient(90deg, #6b3f28, var(--root-line), #6b3f28);
+    border-radius: 5px;
+    box-shadow: 
+        0 4px 8px rgba(90, 59, 35, 0.35),
+        inset 0 1px 0 rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.root {
+    position: absolute;
+    top: 35px;
+    width: 60px;
+    height: 50px;
+    background: linear-gradient(180deg, var(--trunk-light), #6b3f28, #4b2b1b);
+    border-radius: 30px 30px 20px 20px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.2),
+        inset 0 2px 0 rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    border: 1px solid rgba(107, 63, 40, 0.5);
+}
+
+/* Posiciones de raíces */
+.root.r1 { left: 48px; transform: rotate(-10deg); }
+.root.r2 { left: 170px; transform: rotate(4deg); }
+.root.r3 { left: 292px; transform: rotate(-6deg); }
+
+/* Efecto hover en raíces */
+.root:hover {
+    transform: scale(1.08) translateY(-4px) !important;
+    z-index: 10;
+    box-shadow: 
+        0 10px 20px rgba(90, 59, 35, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Leyenda */
+.legend {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.legend:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .tree { width: 320px; }
+    .canopy { width: 320px; height: 220px; }
+    .trunk { width: 60px; height: 180px; font-size: 13px; }
+    .legend {
+        right: 5px;
+        top: 5px;
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+}
+
+/* Animación suave para transiciones de hover */
+.leaf, .fruit, .root {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.3s ease,
+                z-index 0.3s ease;
+}
+
